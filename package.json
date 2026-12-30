@@ -1,0 +1,9 @@
+{
+  "name": "gabarita",
+  "version": "1.0.0",
+  "description": "Um planejador de estudos para concursos em forma de cartão-resposta.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "start": "node server.mjs", "test": "node --test" }
+}

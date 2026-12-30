@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gabarita: planejador de estudos para concursos</title>
+  <meta name="description" content="Escolha o concurso e as matérias, e pinte uma bolinha a cada videoaula, PDF e resumo que terminar.">
+  <meta name="theme-color" content="#ffc4d8">
+  <meta property="og:title" content="Gabarita: planejador de estudos para concursos">
+  <meta property="og:description" content="Escolha o concurso e as matérias, e pinte uma bolinha a cada etapa que terminar.">
+  <meta property="og:image" content="https://laraemi.github.io/gabarita/docs/gabarita.png">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/gabarita.css" rel="stylesheet">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="word" id="word" role="img" aria-label="Gabarita"></div>
+      <p class="lead-line" id="lead">Monte o cartão do seu concurso e pinte uma bolinha a cada etapa de estudo que terminar.</p>
+    </header>
+
+    <form class="sheet setup" id="setup" autocomplete="off" novalidate hidden>
+      <section>
+        <h2 id="setupTitle" tabindex="-1"><label for="exam">Qual concurso você vai prestar?</label></h2>
+        <input class="form-control pen big" id="exam" maxlength="60" placeholder="Escreva o nome do concurso" aria-describedby="examError">
+        <p class="error" id="examError" role="alert" hidden>Escreva o nome do concurso para montar o cartão.</p>
+        <div class="pair">
+          <div><label for="role">Cargo <small>se quiser</small></label><input class="form-control pen" id="role" maxlength="60"></div>
+          <div><label for="date">Dia da prova <small>se já souber</small></label><input class="form-control pen" id="date" type="date" max="2099-12-31"></div>
+        </div>
+      </section>
+      <section class="col-subjects">
+        <h2 id="subjectsTitle" tabindex="-1">Quais matérias vão cair?</h2>
+        <p>Confira no edital e pinte as suas. <strong id="count" aria-live="polite"></strong></p>
+        <div id="groups"></div>
+        <fieldset class="mine"><legend>Não achou alguma?</legend>
+          <ul class="own" id="own"></ul>
+          <div class="adder"><input class="form-control pen" id="newSubject" maxlength="50" aria-label="Nova matéria" placeholder="Escreva outra matéria"><button class="btn btn-line" id="addSubject" type="button">Adicionar</button></div>
+        </fieldset>
+        <p class="error" id="subjectsError" role="alert" hidden></p>
+      </section>
+      <section class="col-steps">
+        <h2 id="stepsTitle" tabindex="-1">O que marcar em cada matéria</h2>
+        <p>Mude os nomes, tire ou acrescente. Cabem até 8 etapas.</p>
+        <ol class="steps" id="steps"></ol>
+        <div class="adder"><input class="form-control pen" id="newStep" maxlength="18" aria-label="Nova etapa" placeholder="Outra etapa"><button class="btn btn-line" id="addStep" type="button">Adicionar</button></div>
+        <p class="error" id="stepsError" role="alert" hidden></p>
+      </section>
+      <div class="finish">
+        <button class="btn btn-pen btn-lg" id="btnDone" type="submit">Montar meu cartão</button>
+      </div>
+      <div class="wipe">
+        <button class="btn btn-quiet" id="btnReset" type="button" data-bs-toggle="modal" data-bs-target="#resetModal">Apagar tudo e começar de novo</button>
+      </div>
+    </form>
+
+    <section class="sheet card-sheet" id="card" hidden>
+      <header class="card-top">
+        <div>
+          <h1 id="examName" tabindex="-1"></h1>
+          <p class="meta" id="meta"></p>
+        </div>
+        <div class="score"><strong id="percent"></strong><span id="tally" aria-live="polite"></span></div>
+      </header>
+      <p class="howto">Toque na bolinha para pintar. Toque de novo para apagar.</p>
+      <div class="grid" id="grid"></div>
+      <footer class="card-foot">
+        <button class="btn btn-line" id="btnEdit" type="button"><i class="bi bi-pencil" aria-hidden="true"></i>Editar cartão</button>
+        <p>Tudo fica salvo neste navegador, só para você.</p>
+      </footer>
+    </section>
+    <noscript><p class="sheet">O Gabarita precisa de JavaScript para funcionar.</p></noscript>
+  </main>
+
+  <div class="modal fade" id="resetModal" tabindex="-1" aria-labelledby="resetTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-body"><h2 id="resetTitle">Apagar este cartão?</h2><p>O concurso, as matérias e todas as bolinhas pintadas somem. Não dá para desfazer.</p></div>
+      <div class="modal-footer"><button class="btn btn-line" type="button" data-bs-dismiss="modal">Voltar</button><button class="btn btn-pen" id="btnWipe" type="button">Apagar tudo</button></div>
+    </div></div>
+  </div>
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body"></div></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Um planejador de estudos para concursos em forma de cartão-resposta. Você escolhe o concurso e as matérias, e pinta uma bolinha a cada videoaula, PDF ou resumo que terminar.
 
-**[Abrir o Gabarita](https://laraemi.github.io/gabarita/)**
+**[Abrir o Gabarita](https://llarasouzan.github.io/gabarita/)**
 
 ![Cartão-resposta de um concurso de exemplo, com seis matérias e bolinhas pintadas de caneta azul](docs/gabarita.png)
 
